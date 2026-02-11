@@ -1,0 +1,146 @@
+:root{
+  --bg1:#ff9a9e;
+  --bg2:#fad0c4;
+  --accent1:#ff6b6b;
+  --accent2:#ff9f43;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(circle at 10% 20%, var(--bg1), transparent 30%), linear-gradient(135deg,var(--bg1),var(--bg2));
+  overflow:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.page{width:100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem}
+.page{min-height:100vh;}
+.hero{backdrop-filter: blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));padding:2.2rem;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,0.15);text-align:center;max-width:860px}
+.hero{position:relative;max-width:920px;width:100%;}
+.title{font-family:'Great Vibes', cursive;font-size:4rem;margin:0;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,0.25)}
+.subtitle{color:rgba(255,255,255,0.95);margin-top:0.5rem;font-size:1.1rem}
+.heart-card{margin:1.5rem auto 0;display:flex;align-items:center;justify-content:center}
+.heart-card{margin:1.5rem auto 0;display:flex;align-items:center;justify-content:center}
+.heart-card.liked .heart-svg path{fill:#ff3050}
+.heart-svg{width:120px;height:110px;filter:drop-shadow(0 6px 12px rgba(255,105,135,0.25));transition:transform .4s ease}
+.teddies{display:flex;gap:28px;align-items:flex-end}
+.teddy{width:110px;height:110px;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.12));transition:transform .36s ease}
+.teddy:first-child{transform:translateY(6px) rotate(-6deg)}
+.teddy:last-child{transform:translateY(0) rotate(6deg)}
+
+.teddy-row{display:flex;gap:28px;justify-content:center;margin-top:1rem;margin-bottom:0.4rem}
+.teddy-row .teddy{width:120px;height:120px}
+.heart-card:hover .heart-svg{transform:scale(1.08) rotate(-6deg)}
+.cta{margin-top:1.25rem;padding:0.75rem 1.35rem;border-radius:999px;background:linear-gradient(90deg,var(--accent1),#ff8fab);border:0;color:#fff;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(255,105,135,0.18)}
+.footer{position:fixed;left:16px;bottom:12px;color:rgba(255,255,255,0.7);font-size:0.9rem}
+
+/* Yes / No actions */
+.actions{position:relative;height:180px;margin-top:18px}
+.btn{padding:0.7rem 1.3rem;border-radius:999px;border:0;background:rgba(255,255,255,0.06);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.15)}
+.btn{min-height:44px;}
+.yes-btn{background:linear-gradient(90deg,var(--accent1),#ff8fab);}
+.no-btn{background:linear-gradient(90deg,#f4f4f4,#efe);color:#111;transition:all .22s ease;min-width:130px}
+.no-btn{min-width:120px;}
+.no-btn:hover{transform:scale(1.03)}
+
+/* Zig-zag animation for the No button (stays visible) */
+.no-btn.zig{animation:zig 1.2s ease-in-out both}
+@keyframes zig{
+  0%{transform:translate(0,0) scale(1)}
+  20%{transform:translate(-22px,-6px) scale(1.02)}
+  40%{transform:translate(22px,-12px) scale(1.03)}
+  60%{transform:translate(-18px,-20px) scale(1.02)}
+  80%{transform:translate(12px,-10px) scale(1.01)}
+  100%{transform:translate(0,0) scale(1)}
+}
+
+/* Floating hearts animation */
+.hearts-wrap{position:absolute;inset:0;pointer-events:none}
+.floating-heart{position:absolute;bottom:-10vh;width:18px;height:18px;background:radial-gradient(circle at 30% 30%, #fff8, transparent 40%), linear-gradient(45deg,#ff6b6b,#ff9f43);transform:translateY(0) rotate(45deg);border-radius:6px 6px 0 0;opacity:0.9;left:calc(var(--i) * 8%);
+  animation:float 8s linear infinite;
+}
+
+/* Modal styles */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:60}
+.modal{background:linear-gradient(180deg,#fff,#ffeaf0);padding:1.4rem 1.6rem;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,0.25);max-width:420px;text-align:center}
+.modal{background:linear-gradient(180deg,#fff,#ffeaf0);padding:1.4rem 1.6rem;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,0.25);max-width:520px;text-align:center;animation:pop .34s ease}
+.modal h2{margin:0;font-size:2rem;color:#ff416c;letter-spacing:0.6px}
+.modal-msg{color:#6b4a59;margin:0.6rem 0 1rem;font-size:1.05rem}
+.close-btn{background:linear-gradient(90deg,#ff8fab,#ff6b6b);color:#fff}
+.floating-heart:before{content:'';position:absolute;left:0;top:-9px;width:18px;height:18px;background:inherit;border-radius:50%;}
+.floating-heart:after{content:'';position:absolute;left:-9px;top:0;width:18px;height:18px;background:inherit;border-radius:50%;}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(0.9) rotate(15deg);opacity:0}
+  10%{opacity:1}
+  50%{transform:translateY(-55vh) scale(1.05) rotate(-10deg)}
+  90%{opacity:0.4}
+  100%{transform:translateY(-100vh) scale(0.8) rotate(45deg);opacity:0}
+}
+
+/* Stagger via CSS variable */
+.floating-heart{animation-delay: calc(-1s * var(--i)); left: calc((var(--i) * 7%) + 2%);}
+
+@media (max-width:600px){
+  .title{font-size:2.4rem}
+  .heart-svg{width:92px;height:80px}
+}
+
+@media (max-width:480px){
+  .page{padding:1.2rem}
+  .hero{padding:1rem;border-radius:14px}
+  .title{font-size:1.9rem}
+  .subtitle{font-size:0.98rem}
+  .teddy-row .teddy{width:76px;height:76px}
+  .actions{height:140px}
+  .yes-btn{padding:0.6rem 1rem}
+  .no-btn{min-width:100px;padding:0.55rem 0.9rem}
+}
+
+@media (min-width:1200px){
+  .title{font-size:5rem}
+}
+
+/* Teddy GIF inside modal */
+.teddy-gif{width:260px;height:auto;border-radius:10px;display:block;margin:0 auto;box-shadow:0 12px 30px rgba(255,80,120,0.18)}
+
+@keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* Modal hugging teddies */
+.modal-hug{display:flex;align-items:flex-end;justify-content:center;gap:-18px;margin-top:12px;position:relative}
+.teddy-hug{width:140px;height:140px;filter:drop-shadow(0 12px 30px rgba(0,0,0,0.12));transform-origin:center;will-change:transform}
+.teddy-hug.left{z-index:1;animation:hug-left 2.6s ease-in-out infinite}
+.teddy-hug.right{z-index:2;animation:hug-right 2.6s ease-in-out infinite}
+
+@keyframes hug-left{
+  0%{transform:translateX(8px) rotate(-8deg)}
+  40%{transform:translateX(18px) rotate(-12deg)}
+  60%{transform:translateX(14px) rotate(-10deg)}
+  100%{transform:translateX(8px) rotate(-8deg)}
+}
+
+@keyframes hug-right{
+  0%{transform:translateX(-8px) rotate(8deg)}
+  40%{transform:translateX(-18px) rotate(12deg)}
+  60%{transform:translateX(-14px) rotate(10deg)}
+  100%{transform:translateX(-8px) rotate(8deg)}
+}
+
+.hug-heart{width:44px;height:44px;margin:0 6px;transform:translateY(8px)}
+.modal-hug .teddy-hug svg, .modal-hug .hug-heart{display:block}
+
+/* Rose rain */
+.rose-rain{pointer-events:none;position:fixed;inset:0;z-index:80;overflow:hidden}
+.petal{position:absolute;top:-8%;transform-origin:center;will-change:transform,opacity}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh) translateX(0) rotate(0);opacity:1}
+  25%{transform:translateY(20vh) translateX(-12px) rotate(45deg)}
+  50%{transform:translateY(48vh) translateX(10px) rotate(120deg)}
+  75%{transform:translateY(80vh) translateX(-6px) rotate(220deg)}
+  100%{transform:translateY(110vh) translateX(0) rotate(360deg);opacity:0.95}
+}
+
+.petal{animation-name:fall;}
