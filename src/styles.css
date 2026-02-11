@@ -37,7 +37,7 @@ body{
 .footer{position:fixed;left:16px;bottom:12px;color:rgba(255,255,255,0.7);font-size:0.9rem}
 
 /* Yes / No actions */
-.actions{position:relative;height:180px;margin-top:18px}
+.actions{height:180px;margin-top:18px}
 .btn{padding:0.7rem 1.3rem;border-radius:999px;border:0;background:rgba(255,255,255,0.06);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.15)}
 .btn{min-height:44px;}
 .yes-btn{background:linear-gradient(90deg,var(--accent1),#ff8fab);}
