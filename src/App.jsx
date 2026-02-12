@@ -123,7 +123,6 @@ export default function App(){
 
       {showRain && <RoseRain count={30} />}
 
-      <footer className="footer">Made with ❤️</footer>
     </div>
   )
 }
